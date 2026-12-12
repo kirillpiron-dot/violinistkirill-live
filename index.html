@@ -24,7 +24,10 @@ header {
   align-items: center;
 }
 
-.logo { font-size: 22px; font-weight: bold; }
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
 
 .live {
   background: #e52335;
@@ -35,7 +38,7 @@ header {
 }
 
 @keyframes pulse {
-  50% { opacity: .45; }
+  50% { opacity: .5; }
 }
 
 main {
@@ -44,9 +47,14 @@ main {
   padding: 15px;
 }
 
-h1, .subtitle { text-align: center; }
+h1, .subtitle {
+  text-align: center;
+}
 
-.subtitle { color: #aab8ca; margin-bottom: 25px; }
+.subtitle {
+  color: #aab8ca;
+  margin-bottom: 25px;
+}
 
 #meet {
   width: 100%;
@@ -82,15 +90,15 @@ footer {
 <footer id="footer">© Violinist Kirill</footer>
 
 <script>
-const languages = {
-  nl: {
-    heading: "Live vergaderruimte",
-    subtitle: "Welkom in de officiële live vergaderruimte van Violinist Kirill.",
-    live: "● LIVE"
-  },
+const translations = {
   en: {
     heading: "Live Meeting Room",
     subtitle: "Welcome to the official live meeting room of Violinist Kirill.",
+    live: "● LIVE"
+  },
+  nl: {
+    heading: "Live vergaderruimte",
+    subtitle: "Welkom in de officiële live vergaderruimte van Violinist Kirill.",
     live: "● LIVE"
   },
   fr: {
@@ -102,32 +110,51 @@ const languages = {
     heading: "Live-Meetingraum",
     subtitle: "Willkommen im offiziellen Live-Meetingraum von Violinist Kirill.",
     live: "● LIVE"
+  },
+  es: {
+    heading: "Sala de reuniones en directo",
+    subtitle: "Bienvenido a la sala oficial de reuniones de Violinist Kirill.",
+    live: "● EN DIRECTO"
+  },
+  it: {
+    heading: "Sala riunioni in diretta",
+    subtitle: "Benvenuto nella sala riunioni ufficiale di Violinist Kirill.",
+    live: "● IN DIRETTA"
   }
 };
 
-const language = (
-  navigator.languages?.[0] ||
-  navigator.language ||
-  "en"
-).toLowerCase().split("-")[0];
+// Detect visitor's browser language
+const browserLanguage =
+  (navigator.languages && navigator.languages.length
+    ? navigator.languages[0]
+    : navigator.language || "en")
+    .toLowerCase()
+    .split("-")[0];
 
-const text = languages[language] || languages.en;
+// Use English if the language is not supported
+const language = translations[browserLanguage]
+  ? browserLanguage
+  : "en";
 
-document.documentElement.lang = languages[language] ? language : "en";
-document.getElementById("heading").textContent = text.heading;
-document.getElementById("subtitle").textContent = text.subtitle;
-document.getElementById("live").textContent = text.live;
+const t = translations[language];
 
-const apiScript = document.createElement("script");
-apiScript.src = "https://meet.jit.si/external_api.js";
+document.documentElement.lang = language;
+document.getElementById("heading").textContent = t.heading;
+document.getElementById("subtitle").textContent = t.subtitle;
+document.getElementById("live").textContent = t.live;
+document.title = "Violinist Kirill | " + t.heading;
 
-apiScript.onload = () => {
+// Load Jitsi in the visitor's language
+const script = document.createElement("script");
+script.src = "https://meet.jit.si/external_api.js";
+
+script.onload = () => {
   new JitsiMeetExternalAPI("meet.jit.si", {
     roomName: "ViolinistKirill1",
-    parentNode: document.querySelector("#meet"),
+    parentNode: document.getElementById("meet"),
     width: "100%",
     height: "100%",
-    lang: languages[language] ? language : "en",
+    lang: language,
     userInfo: {
       displayName: "Violinist Kirill"
     },
@@ -138,8 +165,10 @@ apiScript.onload = () => {
   });
 };
 
-document.head.appendChild(apiScript);
+document.head.appendChild(script);
 </script>
 
 </body>
 </html>
+
+
