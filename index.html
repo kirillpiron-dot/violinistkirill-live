@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Violinist Kirill | Live</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080d16;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #101b2c;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo { font-size: 22px; font-weight: bold; }
+
+.live {
+  background: #e52335;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .45; }
+}
+
+main {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+h1, .subtitle { text-align: center; }
+
+.subtitle { color: #aab8ca; margin-bottom: 25px; }
+
+#meet {
+  width: 100%;
+  height: 680px;
+  background: #111c2c;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8795a8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VIOLINIST KIRILL</div>
+  <div class="live" id="live">● LIVE</div>
+</header>
+
+<main>
+  <h1 id="heading">Live Meeting Room</h1>
+  <p class="subtitle" id="subtitle">
+    Welcome to the official live meeting room of Violinist Kirill.
+  </p>
+  <div id="meet"></div>
+</main>
+
+<footer id="footer">© Violinist Kirill</footer>
+
+<script>
+const languages = {
+  nl: {
+    heading: "Live vergaderruimte",
+    subtitle: "Welkom in de officiële live vergaderruimte van Violinist Kirill.",
+    live: "● LIVE"
+  },
+  en: {
+    heading: "Live Meeting Room",
+    subtitle: "Welcome to the official live meeting room of Violinist Kirill.",
+    live: "● LIVE"
+  },
+  fr: {
+    heading: "Salle de réunion en direct",
+    subtitle: "Bienvenue dans la salle de réunion officielle de Violinist Kirill.",
+    live: "● EN DIRECT"
+  },
+  de: {
+    heading: "Live-Meetingraum",
+    subtitle: "Willkommen im offiziellen Live-Meetingraum von Violinist Kirill.",
+    live: "● LIVE"
+  }
+};
+
+const language = (
+  navigator.languages?.[0] ||
+  navigator.language ||
+  "en"
+).toLowerCase().split("-")[0];
+
+const text = languages[language] || languages.en;
+
+document.documentElement.lang = languages[language] ? language : "en";
+document.getElementById("heading").textContent = text.heading;
+document.getElementById("subtitle").textContent = text.subtitle;
+document.getElementById("live").textContent = text.live;
+
+const apiScript = document.createElement("script");
+apiScript.src = "https://meet.jit.si/external_api.js";
+
+apiScript.onload = () => {
+  new JitsiMeetExternalAPI("meet.jit.si", {
+    roomName: "ViolinistKirill1",
+    parentNode: document.querySelector("#meet"),
+    width: "100%",
+    height: "100%",
+    lang: languages[language] ? language : "en",
+    userInfo: {
+      displayName: "Violinist Kirill"
+    },
+    configOverwrite: {
+      startWithAudioMuted: true,
+      startWithVideoMuted: true
+    }
+  });
+};
+
+document.head.appendChild(apiScript);
+</script>
+
+</body>
+</html>
